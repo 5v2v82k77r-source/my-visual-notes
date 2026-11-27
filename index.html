@@ -1,23 +1,145 @@
-MY VISUAL NOTES
-自分だけの観察・分析ノート
-バックアップ
-今日、心に引っかかったもの。
-画像を残して、感じた理由を言葉にする。毎日の小さな観察記録。
-記録する日
-入力内容はこの端末に自動保存されます
-今日の画像
-0 / 10 枚
-記録を始めよう
-
-画像ごとに「どこが気になったか」「なぜそう感じたか」を記録しよう。
-＋
-スクリーンショットを追加
-写真を選択して追加（複数選択可）
-あと10枚追加できます
-DAILY REFLECTION
-今日の気づき・共通点
-この欄も入力すると自動で保存されます。
-データを書き出す
-バックアップを読み込む
-保存先はこのブラウザ・この端末だけです。Safariの履歴やWebサイトデータを消すと記録が消える場合があります。大切な記録は定期的にバックアップしてください。
-MY VISUAL NOTES · PRIVATE ON THIS DEVICE
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="画像を残し、感じた理由を言葉にする自分だけの観察ノート。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>MY VISUAL NOTES</title>
+<style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#141417;--panel2:#1b1b20;--line:#303037;--muted:#92929d;--text:#f4f4f5;--accent:#d6ff65;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.55}
+header{padding:26px 20px 18px;border-bottom:1px solid var(--line);background:linear-gradient(145deg,#17171c,#09090b)}
+.wrap{max-width:820px;margin:auto;padding:0 18px} .topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:12px;letter-spacing:.22em;font-weight:800}.private{font-size:10px;color:var(--muted);letter-spacing:.12em}
+h1{font-size:clamp(25px,6vw,38px);letter-spacing:-.04em;margin:22px 0 4px} .lead{color:#b5b5be;font-size:13px;margin:0}
+main{padding:22px 0 70px}.section{margin:0 0 22px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:11px}
+.kicker{font-size:10px;letter-spacing:.18em;color:var(--accent);font-weight:800}.section h2{font-size:16px;margin:3px 0 0}
+input,textarea,button{font:inherit}input[type=date],textarea,.field{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px}
+textarea{min-height:82px;resize:vertical}label{display:block;color:#c5c5cc;font-size:12px;margin:12px 0 6px}
+button,.filelabel{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:11px 14px;font-size:12px;font-weight:700;cursor:pointer}
+button.primary{background:var(--accent);color:#111;border-color:var(--accent)}button:disabled{opacity:.35;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.count{font-size:12px;color:var(--muted)}.count b{color:var(--accent);font-size:16px}
+.drop{border:1px dashed #555560;border-radius:15px;padding:22px 12px;text-align:center;background:#111115}.drop p{color:var(--muted);font-size:12px;margin:7px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#222}
+.itembody{padding:11px}.itemtop{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
+.item textarea{min-height:66px;font-size:12px;padding:9px;margin-top:7px}.remove{border:0;background:none;color:var(--danger);padding:2px 4px}
+.hint{color:var(--muted);font-size:11px}.history{display:grid;gap:8px}.day{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;text-align:left;width:100%}
+.day strong{font-size:13px}.day span{color:var(--muted);font-size:11px}
+footer{border-top:1px solid var(--line);padding:20px 0 35px;color:var(--muted);font-size:10px;letter-spacing:.12em}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f4f4f5;color:#111;padding:10px 16px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+input[type=file]{display:none}
+@media(min-width:650px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding-top:38px}.wrap{padding-left:24px;padding-right:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="topline"><div class="brand">MY VISUAL NOTES</div><div class="private">PRIVATE · ON THIS DEVICE</div></div>
+ <h1>今日、心に引っかかったもの。</h1><p class="lead">画像を残して、感じた理由を言葉にする。毎日の小さな観察記録。</p>
+</div></header>
+<main class="wrap">
+ <section class="section">
+  <div class="section-head"><div><div class="kicker">DAILY LOG</div><h2>記録する日</h2></div></div>
+  <input id="date" type="date">
+  <p class="hint">入力内容はこの端末のブラウザに自動保存されます。</p>
+ </section>
+ <section class="section">
+  <div class="section-head"><div><div class="kicker">VISUAL COLLECTION</div><h2>今日の画像</h2></div><div class="count"><b id="count">0</b> / 10 枚</div></div>
+  <div class="drop"><div style="font-size:25px">＋</div><strong style="font-size:13px">観察した画像を追加</strong><p>写真・スクリーンショットを選択（複数選択可）</p>
+   <label class="filelabel" for="photos" style="display:inline-block;margin:0">＋ 画像を選択</label><input id="photos" type="file" accept="image/*" multiple>
+   <p id="remaining" style="margin-bottom:0">あと10枚追加できます</p>
+  </div>
+  <div id="cards" class="cards"></div>
+  <p id="empty" class="hint" style="text-align:center;padding:18px 0">記録を始めよう。画像ごとに「どこが気になったか」「なぜそう感じたか」を記録しよう。</p>
+ </section>
+ <section class="section">
+  <div class="section-head"><div><div class="kicker">DAILY REFLECTION</div><h2>今日の気づき・共通点</h2></div></div>
+  <textarea id="reflection" placeholder="今日の画像に共通していた魅力は？ 何に惹かれる傾向があった？"></textarea>
+  <p class="hint">この欄も入力すると自動で保存されます。</p>
+ </section>
+ <section class="section">
+  <div class="section-head"><div><div class="kicker">ARCHIVE</div><h2>過去の記録</h2></div></div>
+  <div id="history" class="history"><p class="hint">まだ記録はありません。</p></div>
+ </section>
+ <section class="section">
+  <div class="section-head"><div><div class="kicker">BACKUP</div><h2>データ管理</h2></div></div>
+  <div class="actions">
+   <button id="export">データを書き出す</button>
+   <label class="filelabel" for="backup" style="margin:0">バックアップを読み込む</label><input id="backup" type="file" accept="application/json,.json">
+   <button id="install" hidden>ホーム画面に追加</button>
+  </div>
+  <p class="hint">保存先はこのブラウザ・この端末だけです。Safariの履歴やWebサイトデータを消すと記録が消える場合があります。大切な記録は定期的にバックアップしてください。</p>
+ </section>
+</main>
+<footer><div class="wrap">MY VISUAL NOTES · PRIVATE ON THIS DEVICE</div></footer>
+<div id="toast" class="toast"></div>
+<script>
+const $=s=>document.querySelector(s), DBKEY='my-visual-notes-v1';
+let db={};let current=null;let deferredInstall=null;
+const today=()=>new Date().toLocaleDateString('sv-SE');
+function load(){try{db=JSON.parse(localStorage.getItem(DBKEY)||'{}')}catch{db={}}}
+function save(){localStorage.setItem(DBKEY,JSON.stringify(db));renderHistory()}
+function blank(){return {images:[],reflection:''}}
+function entry(){if(!db[current])db[current]=blank();return db[current]}
+function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)}
+function render(){
+ const e=entry();$('#count').textContent=e.images.length;$('#remaining').textContent=`あと${10-e.images.length}枚追加できます`;
+ $('#empty').hidden=e.images.length>0;$('#reflection').value=e.reflection||'';
+ $('#cards').innerHTML='';
+ e.images.forEach((im,i)=>{
+  const card=document.createElement('article');card.className='item';
+  const img=document.createElement('img');img.src=im.data;img.alt=`観察画像 ${i+1}`;
+  const body=document.createElement('div');body.className='itembody';
+  const top=document.createElement('div');top.className='itemtop';top.innerHTML=`<span>IMAGE ${String(i+1).padStart(2,'0')}</span>`;
+  const del=document.createElement('button');del.className='remove';del.textContent='削除';del.onclick=()=>{entry().images.splice(i,1);save();render()};
+  top.append(del);body.append(top);
+  const a=document.createElement('textarea');a.placeholder='どこが気になった？';a.value=im.focus||'';a.setAttribute('aria-label','気になった部分');a.oninput=()=>{entry().images[i].focus=a.value;save()};
+  const b=document.createElement('textarea');b.placeholder='なぜそう感じた？';b.value=im.reason||'';b.setAttribute('aria-label','感じた理由');b.oninput=()=>{entry().images[i].reason=b.value;save()};
+  body.append(a,b);card.append(img,body);$('#cards').append(card);
+ });
+ renderHistory();
+}
+function renderHistory(){
+ const box=$('#history');box.innerHTML='';
+ const dates=Object.keys(db).filter(d=>db[d]&&(db[d].images?.length||db[d].reflection)).sort().reverse();
+ if(!dates.length){box.innerHTML='<p class="hint">まだ記録はありません。</p>';return}
+ dates.forEach(d=>{const e=db[d],b=document.createElement('button');b.className='day';b.innerHTML=`<strong>${d}</strong><span>${e.images?.length||0} 枚　›</span>`;b.onclick=()=>{$('#date').value=d;current=d;render();window.scrollTo({top:0,behavior:'smooth'})};box.append(b)});
+}
+async function compress(file){
+ const url=URL.createObjectURL(file);
+ try{
+  const im=new Image();im.src=url;await im.decode();
+  const max=1500,scale=Math.min(1,max/Math.max(im.width,im.height));
+  const c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.82);
+ }finally{URL.revokeObjectURL(url)}
+}
+$('#date').value=today();current=today();load();render();
+$('#date').onchange=()=>{current=$('#date').value||today();render()};
+$('#reflection').oninput=()=>{entry().reflection=$('#reflection').value;save()};
+$('#photos').onchange=async ev=>{
+ const files=[...ev.target.files].slice(0,10-entry().images.length);
+ for(const f of files){if(!f.type.startsWith('image/'))continue;try{const data=await compress(f);entry().images.push({data,focus:'',reason:''});save();render()}catch{toast('画像を読み込めませんでした')}}
+ if(ev.target.files.length>files.length)toast('1日10枚までです');ev.target.value='';
+};
+$('#export').onclick=()=>{
+ const blob=new Blob([JSON.stringify({app:'MY VISUAL NOTES',version:1,exportedAt:new Date().toISOString(),entries:db},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`my-visual-notes-${today()}.json`;a.click();URL.revokeObjectURL(a.href);toast('バックアップを書き出しました');
+};
+$('#backup').onchange=async ev=>{
+ const f=ev.target.files[0];if(!f)return;
+ try{const obj=JSON.parse(await f.text());const incoming=obj.entries;if(!incoming||typeof incoming!=='object')throw Error();
+ if(!confirm('読み込んだバックアップの記録を現在のデータに追加・上書きします。続けますか？'))return;
+ db={...db,...incoming};save();render();toast('バックアップを読み込みました');
+ }catch{alert('バックアップファイルを読み込めませんでした。')}finally{ev.target.value=''}
+};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('#install').hidden=false});
+$('#install').onclick=async()=>{if(!deferredInstall){toast('Safariでは共有メニューから「ホーム画面に追加」を選んでください');return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('#install').hidden=true};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
