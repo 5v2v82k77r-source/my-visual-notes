@@ -3,135 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171719">
-<title>わたしの観察ノート</title>
+<meta name="theme-color" content="#141416">
+<title>MY VISUAL NOTES</title>
 <style>
 :root{color-scheme:dark;--bg:#141416;--panel:#202024;--line:#37373e;--muted:#a4a4ad;--accent:#d5a18c;--text:#f5f1ed}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
-main{max-width:850px;margin:auto;padding:18px 14px 70px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:7px 0 17px}
-.logo{font-weight:800;letter-spacing:.08em;font-size:15px}.logo small{display:block;color:var(--muted);font-weight:400;font-size:10px;letter-spacing:.12em;margin-top:4px}
-button,input,textarea{font:inherit}button{cursor:pointer}.subtle{background:none;color:var(--muted);border:1px solid var(--line);padding:8px 10px;border-radius:9px;font-size:12px}
-h1{font-size:27px;line-height:1.35;margin:28px 0 6px}.muted{color:var(--muted);font-size:12px;line-height:1.7}
-.dateRow{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:20px 0 14px}.dateRow input{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:9px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;margin:14px 0}
-.progressTop{display:flex;justify-content:space-between;align-items:center}.count{font-size:25px;font-weight:750}.count span{font-size:13px;color:var(--muted);font-weight:400}.bar{height:5px;background:#414149;border-radius:10px;overflow:hidden;margin:12px 0 6px}.bar i{display:block;height:100%;background:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
-.cardHead{display:flex;justify-content:space-between;align-items:center;color:var(--accent);font-size:10px;letter-spacing:.12em;margin-bottom:9px}
-.del{border:0;background:none;color:#aaa;font-size:21px;padding:0 4px}
-.photo{width:100%;height:210px;object-fit:contain;background:#111114;border-radius:9px;display:block}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif}
+main{max-width:850px;margin:auto;padding:18px 14px 70px}.top,.dateRow,.progressTop,.cardHead{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.top{border-bottom:1px solid var(--line);padding:8px 0 16px}.logo{font-weight:800;letter-spacing:.08em}.logo small{display:block;color:var(--muted);font-size:10px;font-weight:400}
+h1{font-size:26px;margin:28px 0 6px}.muted,.hint{color:var(--muted);font-size:12px;line-height:1.7}
+button,input,textarea{font:inherit}button{cursor:pointer}.subtle{background:none;color:var(--muted);border:1px solid var(--line);padding:9px;border-radius:9px;font-size:12px}
+.primary{background:var(--accent);color:#211916;border:0;border-radius:9px;padding:12px 16px;font-weight:750;font-size:13px}
+.dateRow{margin:20px 0 14px;align-items:end}.dateRow input{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:9px}
 label{display:block;font-size:11px;color:#d6d0cb;margin:12px 0 5px}
-textarea,.tag{width:100%;background:#151518;border:1px solid #3c3c44;border-radius:8px;padding:10px;color:var(--text);font-size:12px;line-height:1.65;resize:vertical}
-textarea{min-height:58px}textarea:focus,.tag:focus,input:focus{outline:1px solid var(--accent)}
-.add{border:1px dashed #66616a;border-radius:14px;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;text-align:center;color:var(--muted);padding:20px}.add .primary{min-width:160px;min-height:44px;touch-action:manipulation}
-.add b{color:var(--text);font-size:14px}.plus{font-size:36px;color:var(--accent)}
-.primary{background:var(--accent);color:#211916;border:0;border-radius:9px;padding:12px 15px;font-weight:750;font-size:12px}
-.wide{width:100%;margin-top:12px}.daily textarea{min-height:100px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hint{font-size:10px;color:var(--muted);line-height:1.6}
-.empty{text-align:center;padding:35px 10px;color:var(--muted);font-size:12px}
-footer{text-align:center;color:#707079;font-size:10px;margin-top:30px}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.photo{height:260px}.dateRow{align-items:flex-start;flex-direction:column}.dateRow input{width:100%}.top{gap:8px}.subtle{font-size:11px}}
+.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin:14px 0}
+.count{font-size:25px;font-weight:750}.count span{font-size:13px;color:var(--muted);font-weight:400}
+.bar{height:5px;background:#414149;border-radius:10px;overflow:hidden;margin:12px 0 6px}.bar i{display:block;height:100%;background:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{margin:0;min-width:0;padding:12px}
+.cardHead{color:var(--accent);font-size:10px;letter-spacing:.12em;margin-bottom:9px}.del{border:0;background:none;color:#aaa;font-size:22px}
+.photo{width:100%;height:220px;object-fit:contain;background:#111114;border-radius:9px;display:block;cursor:zoom-in}
+textarea,.tag{width:100%;background:#151518;border:1px solid #3c3c44;border-radius:8px;padding:10px;color:var(--text);font-size:12px;line-height:1.65;resize:vertical}textarea{min-height:58px}
+.add{border:1px dashed #66616a;border-radius:14px;min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;padding:20px;color:var(--muted);margin:14px 0}
+.plus{font-size:36px;color:var(--accent)}.daily textarea{min-height:100px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#gate{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px}#gate .gatebox{width:min(100%,430px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+#gate h1{margin:20px 0 8px;font-size:23px}#gate p{font-size:12px;color:var(--muted);line-height:1.8}#gate input{width:100%;background:#151518;border:1px solid #494952;border-radius:9px;color:var(--text);padding:14px;margin:8px 0;font-size:16px}#gate .primary{width:100%;margin-top:8px}#gate .error{color:#f1a28f;min-height:18px}
+#imageViewer{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;padding:55px 12px 20px}#imageViewer.open{display:flex}#imageViewer img{max-width:100%;max-height:100%;object-fit:contain}#imageViewer button{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:14px;background:#29292f;color:white;border:1px solid #555;border-radius:50%;width:42px;height:42px;font-size:25px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.photo{height:260px}.dateRow{align-items:stretch;flex-direction:column}}
 </style>
 </head>
 <body>
-<main>
-<header class="top">
- <div class="logo">MY VISUAL NOTES<small>自分だけの観察・分析ノート</small></div>
- <button class="subtle" id="backup">バックアップ</button>
-</header>
-<h1>今日、心に引っかかったもの。</h1>
-<p class="muted">画像を残して、感じた理由を言葉にする。毎日の小さな観察記録。</p>
-<div class="dateRow"><div><label for="day">記録する日</label><input type="date" id="day"></div><div class="hint" id="autosave">入力内容はこの端末に自動保存されます</div></div>
-<section class="panel">
- <div class="progressTop"><div><div class="hint">今日の画像</div><div class="count"><span id="num">0</span><span> / 10 枚</span></div></div><div class="hint" id="state">記録を始めよう</div></div>
- <div class="bar"><i id="fill" style="width:0%"></i></div>
- <div class="hint">画像ごとに「どこが気になったか」「なぜそう感じたか」を記録しよう。</div>
-</section>
+<section id="gate"><div class="gatebox">
+<div class="logo">MY VISUAL NOTES<small>ENCRYPTED PRIVATE JOURNAL</small></div>
+<h1 id="gateTitle">パスコードを設定</h1><p id="gateDesc">8文字以上のパスコードを設定してください。</p>
+<form id="gateForm"><label>パスコード</label><input id="pass1" type="password" minlength="8" required placeholder="8文字以上">
+<div id="confirmWrap"><label>確認用パスコード</label><input id="pass2" type="password" minlength="8" placeholder="もう一度入力"></div>
+<button class="primary" id="gateSubmit">設定して暗号化</button></form><p class="error" id="gateError"></p>
+<p>パスコードを忘れると記録を復元できません。安全な場所に控えてください。</p>
+</div></section>
+<main id="app" hidden>
+<header class="top"><div class="logo">MY VISUAL NOTES<small>自分だけの観察・分析ノート</small></div><div><button class="subtle" id="backup">バックアップ</button> <button class="subtle" id="lock">ロック</button></div></header>
+<h1>今日、心に引っかかったもの。</h1><p class="muted">画像を残して、感じた理由を言葉にする。毎日の小さな観察記録。</p>
+<div class="dateRow"><div><label for="day">記録する日</label><input type="date" id="day"></div><div class="hint" id="autosave">暗号化して自動保存</div></div>
+<section class="panel"><div class="progressTop"><div><div class="hint">今日の画像</div><div class="count"><span id="num">0</span><span> / 10 枚</span></div></div><div class="hint" id="state">記録を始めよう</div></div><div class="bar"><i id="fill" style="width:0%"></i></div></section>
 <section id="entries" class="grid"></section>
-<section class="add" id="addbox">
- <span class="plus">＋</span><b>スクリーンショットを追加</b>
- <span class="hint">写真を選択して追加（複数選択可）</span>
- <span class="hint" id="remaining">あと10枚追加できます</span>
- <button type="button" class="primary" id="choosePhotos">写真を選ぶ</button>
- <input id="files" type="file" accept="image/*" multiple
-   style="position:fixed;left:-10000px;top:0;width:1px;height:1px;opacity:0">
-</section>
-<section class="panel daily">
- <div class="hint">DAILY REFLECTION</div><h3 style="margin:6px 0 12px">今日の気づき・共通点</h3>
- <textarea id="reflection" placeholder="今日の画像を見て気づいたこと、好みの傾向、映像に活かせそうなこと…"></textarea>
- <div class="hint" style="margin-top:8px">この欄も入力すると自動で保存されます。</div>
-</section>
-<div class="actions">
- <button class="subtle" id="export">データを書き出す</button>
- <button class="subtle" id="importBtn">バックアップを読み込む</button>
- <input id="importFile" type="file" accept="application/json" hidden>
-</div>
-<p class="hint">保存先はこのブラウザ・この端末だけです。Safariの履歴やWebサイトデータを消すと記録が消える場合があります。大切な記録は定期的にバックアップしてください。</p>
-<footer>MY VISUAL NOTES · PRIVATE ON THIS DEVICE</footer>
+<section class="add" id="addbox"><span class="plus">＋</span><b>スクリーンショットを追加</b><span class="hint" id="remaining">写真を選択（複数選択可）</span><button type="button" class="primary" id="choosePhotos">写真を選ぶ</button><input id="files" type="file" accept="image/*" multiple hidden></section>
+<section class="panel daily"><div class="hint">DAILY REFLECTION</div><h3>今日の気づき・共通点</h3><textarea id="reflection" placeholder="今日の画像を見て気づいたこと、好みの傾向、映像に活かせそうなこと…"></textarea></section>
+<div class="actions"><button class="subtle" id="export">暗号化データを書き出す</button><button class="subtle" id="importBtn">バックアップを読み込む</button><input id="importFile" type="file" accept="application/json" hidden></div>
+<p class="hint">画像・文章はこの端末のIndexedDBにAES-GCMで暗号化して保存されます。別端末とは自動同期されません。定期的にバックアップしてください。</p>
 </main>
+<div id="imageViewer" role="dialog" aria-modal="true"><button id="closeViewer" aria-label="閉じる">×</button><img id="viewerImage" alt="拡大画像"></div>
 <script>
-const DB_NAME='my-visual-notes-db', STORE='days';
-let db, currentDay, dayData={images:[],reflection:''}, saveTimer;
+'use strict';
+const DB='my-visual-notes-db',VERSION=2,ITER=310000;
+let db,key=null,data={images:[],reflection:''},date='',saveTimer,idleTimer;
 const $=id=>document.getElementById(id);
-function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'date'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-function getDay(date){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get(date);r.onsuccess=()=>resolve(r.result||{date,images:[],reflection:''});r.onerror=()=>reject(r.error)})}
-function putDay(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(dayData);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
-async function loadDay(date){currentDay=date;dayData=await getDay(date);$('reflection').value=dayData.reflection||'';render()}
-function scheduleSave(){clearTimeout(saveTimer);$('autosave').textContent='保存中…';saveTimer=setTimeout(async()=>{dayData.reflection=$('reflection').value;await putDay();$('autosave').textContent='この端末に保存済み'},350)}
+const bytes=n=>crypto.getRandomValues(new Uint8Array(n));
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+function req(r){return new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function openDB(){return new Promise((ok,no)=>{let r=indexedDB.open(DB,VERSION);r.onupgradeneeded=()=>{let d=r.result;if(!d.objectStoreNames.contains('days'))d.createObjectStore('days',{keyPath:'date'});if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function derive(pass,salt){let m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function enc(v,k=key){let iv=bytes(12),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(v)));return {iv:b64(iv),data:b64(ct)}}
+async function dec(v,k=key){let p=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(v.iv)},k,un64(v.data));return JSON.parse(new TextDecoder().decode(p))}
+async function meta(){return req(db.transaction('meta').objectStore('meta').get('crypto'))}
+async function all(){return req(db.transaction('days').objectStore('days').getAll())}
+async function saveDay(v){let e=await enc(v);return new Promise((ok,no)=>{let t=db.transaction('days','readwrite');t.objectStore('days').put({date:v.date,encrypted:true,iv:e.iv,data:e.data});t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+async function setup(pass){let salt=bytes(16),k=await derive(pass,salt),old=await all(),converted=[];for(let x of old){if(x.encrypted)continue;let e=await enc({date:x.date,images:x.images||[],reflection:x.reflection||''},k);converted.push({date:x.date,encrypted:true,iv:e.iv,data:e.data})}let check=await enc({ok:'yes'},k);await new Promise((ok,no)=>{let t=db.transaction(['days','meta'],'readwrite');converted.forEach(x=>t.objectStore('days').put(x));t.objectStore('meta').put({id:'crypto',salt:b64(salt),check});t.oncomplete=ok;t.onerror=()=>no(t.error)});key=k}
+async function unlock(pass){let m=await meta(),k=await derive(pass,un64(m.salt)),c=await dec(m.check,k);if(c.ok!=='yes')throw Error('bad');key=k}
+function gate(first){$('app').hidden=true;$('gate').hidden=false;$('gateTitle').textContent=first?'パスコードを設定':'ノートをロック解除';$('gateDesc').textContent=first?'8文字以上のパスコードを設定してください。':'設定したパスコードを入力してください。';$('confirmWrap').hidden=!first;$('gateSubmit').textContent=first?'設定して暗号化':'ロック解除';$('pass1').value='';$('pass2').value='';$('gateError').textContent=''}
+async function start(){ $('gate').hidden=true;$('app').hidden=false;$('day').value=today();await load(today())}
+async function load(d){date=d;let x=await req(db.transaction('days').objectStore('days').get(d));if(!x)data={date:d,images:[],reflection:''};else if(x.encrypted)data=await dec(x);else{data={date:d,images:x.images||[],reflection:x.reflection||''};await saveDay(data)}$('reflection').value=data.reflection||'';render()}
+function schedule(){clearTimeout(saveTimer);data.reflection=$('reflection').value;$('autosave').textContent='保存中…';let snapshot=JSON.parse(JSON.stringify(data));saveTimer=setTimeout(()=>saveDay(snapshot).then(()=>$('autosave').textContent='暗号化して保存済み').catch(()=>alert('保存できませんでした。空き容量を確認してください。')),350)}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){
- const imgs=dayData.images||[];$('num').textContent=imgs.length;$('fill').style.width=(imgs.length*10)+'%';$('state').textContent=imgs.length===10?'今日の10枚を記録！':`あと${10-imgs.length}枚`;
- $('remaining').textContent=imgs.length>=10?'今日は10枚登録済みです':`あと${10-imgs.length}枚追加できます`;
- $('addbox').style.display=imgs.length>=10?'none':'flex';
- $('entries').innerHTML=imgs.map((im,i)=>`<article class="card">
-  <div class="cardHead"><span>画像 ${String(i+1).padStart(2,'0')}</span><button class="del" data-del="${i}" aria-label="削除">×</button></div>
-  <img class="photo" src="${im.src}" alt="保存した画像">
-  <label>どこに惹かれた？</label><textarea data-i="${i}" data-k="reaction" placeholder="表情、視線、ポーズ、構図など">${esc(im.reaction||'')}</textarea>
-  <label>なぜそう感じた？</label><textarea data-i="${i}" data-k="reason" placeholder="自分の感覚を具体的に言語化する">${esc(im.reason||'')}</textarea>
-  <label>映像にするなら？</label><textarea data-i="${i}" data-k="idea" placeholder="カメラ、照明、音、演出など">${esc(im.idea||'')}</textarea>
-  <label>タグ（カンマ区切り）</label><input class="tag" data-i="${i}" data-k="tags" value="${esc(im.tags||'')}" placeholder="表情, 視線, 距離感">
- </article>`).join('');
- document.querySelectorAll('[data-i]').forEach(el=>el.addEventListener('input',()=>{const i=+el.dataset.i;dayData.images[i][el.dataset.k]=el.value;scheduleSave()}));
- document.querySelectorAll('[data-del]').forEach(el=>el.onclick=async()=>{if(confirm('この画像と記録を削除しますか？')){dayData.images.splice(+el.dataset.del,1);await putDay();render()}});
+function render(){let a=data.images||[];$('num').textContent=a.length;$('fill').style.width=a.length*10+'%';$('state').textContent=`あと${10-a.length}枚`;$('remaining').textContent=`あと${10-a.length}枚追加できます`;$('addbox').style.display=a.length>=10?'none':'flex';$('entries').innerHTML=a.map((im,i)=>`<article class="card"><div class="cardHead"><span>IMAGE ${String(i+1).padStart(2,'0')}</span><button class="del" data-del="${i}">削除</button></div><img class="photo" src="${im.src}" alt="保存画像"><label>どこに惹かれた？</label><textarea data-i="${i}" data-k="reaction">${esc(im.reaction||'')}</textarea><label>なぜそう感じた？</label><textarea data-i="${i}" data-k="reason">${esc(im.reason||'')}</textarea><label>映像にするなら？</label><textarea data-i="${i}" data-k="idea">${esc(im.idea||'')}</textarea></article>`).join('');
+document.querySelectorAll('[data-i]').forEach(el=>el.oninput=()=>{a[+el.dataset.i][el.dataset.k]=el.value;schedule()});
+document.querySelectorAll('.photo').forEach(img=>img.onclick=()=>{$('viewerImage').src=img.src;$('imageViewer').classList.add('open')});
+document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('この画像を削除しますか？')){a.splice(+b.dataset.del,1);await saveDay(data);render()}});
 }
-$('choosePhotos').addEventListener('click',()=>{$('files').click()});
-$('day').value=today();$('day').onchange=e=>loadDay(e.target.value);
-$('reflection').oninput=scheduleSave;
-$('files').addEventListener('change',async e=>{
- const selected=[...(e.target.files||[])];
- const files=selected.slice(0,Math.max(0,10-dayData.images.length));
- if(!files.length){e.target.value='';return;}
- try{
-  for(const file of files){
-   if(!file.type.startsWith('image/'))continue;
-   const data=await new Promise((res,rej)=>{
-    const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(file);
-   });
-   dayData.images.push({src:data,reaction:'',reason:'',idea:'',tags:''});
-  }
-  await putDay();render();$('autosave').textContent='画像を保存しました';
- }catch(err){
-  alert('画像を保存できませんでした。画像のサイズを小さくして、もう一度お試しください。');
- }
- e.target.value='';
-});
-$('export').onclick=async()=>{
- const all=await new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
- const blob=new Blob([JSON.stringify({format:'my-visual-notes-backup-v1',days:all})],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-visual-notes-backup.json';a.click();URL.revokeObjectURL(a.href);
-};
-$('backup').onclick=()=>$('export').click();
+$('closeViewer').onclick=()=>{$('imageViewer').classList.remove('open');$('viewerImage').src=''};
+$('imageViewer').onclick=e=>{if(e.target===$('imageViewer'))$('closeViewer').click()};
+$('choosePhotos').onclick=()=>$('files').click();
+$('files').onchange=async e=>{let fs=[...e.target.files].slice(0,10-data.images.length);for(let f of fs){let src=await new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});data.images.push({src,reaction:'',reason:'',idea:''})}await saveDay(data);render();e.target.value=''};
+$('day').onchange=e=>load(e.target.value);$('reflection').oninput=schedule;
+async function backup(){let days=[];for(let x of await all())days.push(x.encrypted?await dec(x):x);let m=await meta(),payload=await enc({days}),out={format:'MVN-AES-GCM-1',salt:m.salt,...payload};let url=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='my-visual-notes-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('backup').onclick=$('export').onclick=backup;
 $('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{
- const f=e.target.files[0];if(!f)return;
- try{const data=JSON.parse(await f.text());if(data.format!=='my-visual-notes-backup-v1'||!Array.isArray(data.days))throw Error('形式が違います');
-  if(!confirm('バックアップの記録をこの端末に読み込みますか？同じ日付の記録は置き換わります。'))return;
-  for(const d of data.days){if(d.date&&Array.isArray(d.images))await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(d);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
-  await loadDay(currentDay);alert('読み込みました');
- }catch(err){alert('読み込めませんでした。バックアップファイルを確認してください。')}
- e.target.value='';
-};
-(async()=>{db=await openDB();await loadDay(today())})().catch(e=>alert('このブラウザでは保存機能を利用できません。Safariで開き直してください。'));
+$('importFile').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(obj.format!=='MVN-AES-GCM-1')throw Error();let pass=prompt('バックアップのパスコード');let k=await derive(pass,un64(obj.salt)),payload=await dec(obj,k);for(let d of payload.days){let z=await enc(d);await new Promise((ok,no)=>{let t=db.transaction('days','readwrite');t.objectStore('days').put({date:d.date,encrypted:true,iv:z.iv,data:z.data});t.oncomplete=ok;t.onerror=()=>no(t.error)})}await load(date);alert('読み込みました')}catch(err){alert('読み込めませんでした。パスコードかファイルを確認してください')}e.target.value=''};
+$('lock').onclick=async()=>{clearTimeout(saveTimer);await saveDay(data);key=null;data={images:[],reflection:''};$('entries').innerHTML='';$('reflection').value='';gate(false)};
+$('gateForm').onsubmit=async e=>{e.preventDefault();$('gateError').textContent='';try{let m=await meta(),p=$('pass1').value;if(!m){if(p.length<8)throw Error('length');if(p!==$('pass2').value)throw Error('match');await setup(p)}else await unlock(p);await start()}catch(err){$('gateError').textContent=err.message==='length'?'8文字以上で設定してください':err.message==='match'?'確認用パスコードが一致しません':'パスコードが違うか、データを読み込めません'}};
+document.addEventListener('visibilitychange',()=>{clearTimeout(idleTimer);if(document.hidden&&key)idleTimer=setTimeout(async()=>{if(document.hidden){await saveDay(data);key=null;data={images:[],reflection:''};$('entries').innerHTML='';$('reflection').value='';gate(false)}},300000)});
+(async()=>{if(!crypto?.subtle||!indexedDB){$('gateError').textContent='Safariの最新版で開いてください';return}db=await openDB();gate(!(await meta()))})().catch(()=>$('gateError').textContent='保存領域を開けませんでした');
 </script>
 </body></html>
